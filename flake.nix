@@ -32,6 +32,15 @@
               nixfmt
               gnumake
               go
+              cargo
+              rustc
+              rustfmt
+              clippy
+              cmake
+              curl
+              jq
+              openssl
+              redis
               pandoc
               xmit.packages.${system}.default
             ];

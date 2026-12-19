@@ -1,12 +1,16 @@
+# Linux 6.18 on the ident.me and tnedi.me hosts (64 GB RAM).
+# TCP memory thresholds scale with RAM. Both hosts currently use
+# 757872 1010498 1515744 pages. IPv6 route.max_size is obsolete.
 net.core.netdev_max_backlog=65535
 net.core.somaxconn=65535
 net.ipv4.tcp_fin_timeout=5
 net.ipv4.tcp_max_orphans=1048576
-net.ipv4.tcp_max_syn_backlog=32768
+net.ipv4.tcp_max_syn_backlog=65535
+net.ipv4.tcp_max_tw_buckets=1048576
 net.ipv4.tcp_syn_retries=3
 net.ipv4.tcp_synack_retries=3
 net.ipv4.tcp_syncookies=1
-net.ipv6.route.max_size=524288
-net.ipv4.tcp_mem=353280 471064 706560
-#net.netfilter.nf_conntrack_max=67108864
+net.netfilter.nf_conntrack_buckets=1048576
+net.netfilter.nf_conntrack_max=16777216
+net.netfilter.nf_conntrack_tcp_timeout_time_wait=60
 vm.overcommit_memory=1

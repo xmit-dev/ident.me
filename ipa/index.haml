@@ -51,6 +51,18 @@
 
       You can also get a unique 63-bit identifier represented in hexadecimal over HTTP(S) at [`tnedi.me/n`](//tnedi.me/n). Falling back to [`ident.me`](//ident.me/n) is safe.
 
+      ## RDAP
+
+      Use `GET /rdap/<target>` to look up public registration data through the Registration Data Access Protocol (RDAP). The target can be a [domain name](https://tnedi.me/rdap/example.com), an [IPv4 address](https://tnedi.me/rdap/8.8.8.8), an [IPv6 address](https://tnedi.me/rdap/2606:4700:4700::1111), a [CIDR block](https://tnedi.me/rdap/8.8.8.0/24) or an [autonomous system number](https://tnedi.me/rdap/AS15169).
+
+      To print the name of the network containing `8.8.8.8`, run
+
+      ```bash
+      curl -fsS https://tnedi.me/rdap/8.8.8.8 | jq -r '.[-1].body.name'
+      ```
+
+      A successful lookup returns a JSON array in request order. Each entry contains the registry URL (`url`), its HTTP status (`status`) and its JSON response (`body`). The last entry holds the successful result. Check the HTTP status before parsing the array. An empty target returns 404, and a failed registry lookup returns 502.
+
       ## Redundancy &amp; alternatives
 
       If you need reliable lookups, please build redundancy.
@@ -143,16 +155,9 @@
 
       In DNS, [our root](//tnedi.me) and [`any.`](//any.tnedi.me) have both `A` and `AAAA` records, [`4.`](//4.tnedi.me) only has an `A` record, [`6.`](//6.tnedi.me) only has an `AAAA` record; `ns`, `ns4`, and `ns6` have corresponding `NS` records.
 
-      All records point to a [cheap VPS](https://twitter.com/pcarrier/status/1495955405222170630) in Nuremberg, Germany running Ubuntu Noble with:
+      The service runs on NixOS with [kernel settings for high connection rates](sysctl.conf.txt). The [Rust HTTP server](https://github.com/xmit-dev/ident.me/tree/main/backend/http) supports HTTP/1.1, HTTP/2 and HTTP/3. It uses [DB-IP](https://db-ip.com) for geolocation and [Redis](https://redis.io/) for statistics and identifiers.
 
-      1. Some [sysctls](sysctl.conf.txt) for scalability;
-      2. [identssh](https://github.com/xmit-co/ident.me/tree/main/backend/ssh);
-      3. [identdns](https://github.com/xmit-co/ident.me/tree/main/backend/dns);
-      4. [identtelnet](https://github.com/xmit-co/ident.me/tree/main/backend/telnet);
-      5. [identhttp](https://github.com/xmit-co/ident.me/tree/main/backend/http) with [db-ip](https://db-ip.com);
-      6. [stuntman](http://www.stunprotocol.org/);
-      7. [redis](https://redis.io/);
-      8. No [crash reporting](https://wiki.ubuntu.com/Apport).
+      The other listeners run [identssh](https://github.com/xmit-dev/ident.me/tree/main/backend/ssh), [identdns](https://github.com/xmit-dev/ident.me/tree/main/backend/dns), [identtelnet](https://github.com/xmit-dev/ident.me/tree/main/backend/telnet) and [stuntman](https://www.stunprotocol.org/).
 
       ## Supporting the service
 

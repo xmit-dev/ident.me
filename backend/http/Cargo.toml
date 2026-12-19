@@ -1,0 +1,34 @@
+[package]
+name = "identhttp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum-core = "0.5"
+bytes = "1"
+fastrand = "2"
+futures-util = "0.3"
+h3 = "0.0.9"
+h3-quinn = "0.0.12"
+hickory-resolver = "0.26"
+httpdate = "1"
+hyper = { version = "1", features = ["http1", "http2", "server"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+instant-acme = "0.8"
+ipnet = "2"
+maxminddb = { version = "0.28", features = ["mmap"] }
+percent-encoding = "2"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs"] }
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs", "pem"] }
+redis = { version = "1", default-features = false, features = ["tokio-comp", "connection-manager"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json"] }
+rustls = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time", "io-util", "signal"] }
+tokio-io-timeout = "1"
+tokio-rustls = "0.26"
+x509-parser = "0.18"
