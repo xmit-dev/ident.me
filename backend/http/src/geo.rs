@@ -48,7 +48,8 @@ struct Names<'a> {
 #[serde(default)]
 struct Traits<'a> {
     autonomous_system_organization: &'a str,
-    autonomous_system_number: u64,
+    // MMDB differentiates uint32 and uint64 even when the value fits both.
+    autonomous_system_number: u32,
     user_type: &'a str,
 }
 
